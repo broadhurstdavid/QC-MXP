@@ -342,7 +342,7 @@
                 x1label = repmat({'All Samples'},length(xp));
                 x1.DataTipTemplate.DataTipRows(1) = dataTipTextRow('95%CI(sample):',x1label);
                 x1.DataTipTemplate.DataTipRows(2) = [];                      
-                x1.UserData = {'All Samples CI pop'};
+                x1.UserData = {'All Samples', 'CI pop'};
                 x1.DisplayName = 'All Samples';
             end
         end

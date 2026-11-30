@@ -33,14 +33,14 @@ defaultFieldnames = [
   {'CleanFilterBlankRatio'}
   {'CleanFileSuffix'}
   {'CleanLogTransform'}
-  {'CleanScaleMethod'}
   {'CleanBatchNorm'}
+  {'CleanScaleMethod'} 
   {'CleanImputationMethod'}
   {'CleanImputationK'}];
 
 baseFieldnames = fieldnames(baseConfig);
 
-if ~isequal(defaultFieldnames,baseFieldnames)
+if ~isempty(setdiff(defaultFieldnames,baseFieldnames))
     ME = MException('QCRSC:MismatchConfigStruct','Config Error: Incomplete or mislabled configuration structure');
     throw(ME);
 end

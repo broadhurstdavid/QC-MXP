@@ -1,8 +1,8 @@
 function fig = plotStaticForest4(FullForestStatsTable,useFullName,QCorREF)
 
-FullForestStatsTable = FullForestStatsTable(1:220,:);
+FullForestStatsTable = FullForestStatsTable(1:820,:);
 
-set(0,'units','points')
+set(0,'units','pixels')
 screenSize = get(0,'screensize');
 
 
@@ -31,7 +31,7 @@ interfacePanel.Layout.Column = 1;
 
 % ---------------------- Create Page Data ---------------------------
 
-numFeaturesperPage = 80;
+numFeaturesperPage = 200;
 num = ceil(height(FullForestStatsTable)/numFeaturesperPage)-1;
 
 for i = 1:num
@@ -121,7 +121,7 @@ function plotPage(forestPages,plotPanel,countLabel,QCorREF,exportPage)
 
     numRows = height(TT);
 
-    numFeaturesperPage = 80;
+    numFeaturesperPage = 200;
     px_per_unit = 11;
     ax_height_max = px_per_unit * numFeaturesperPage;
     ax_height = px_per_unit * numRows;
@@ -130,7 +130,7 @@ function plotPage(forestPages,plotPanel,countLabel,QCorREF,exportPage)
     %ax1.Position = [10, 0, 480, ax_height];
 
     ax1 = uiaxes(plotPanel,'Units','pixels','Position', [10, ax_height_max-ax_height, 600, ax_height]);
-    %ax1.Position = [10, 0, 480, ax_height];
+    
     
     disableDefaultInteractivity(ax1);
     
