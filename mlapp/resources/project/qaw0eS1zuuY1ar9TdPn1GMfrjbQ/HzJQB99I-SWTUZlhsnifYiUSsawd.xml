@@ -3,4 +3,7 @@
     <Category UUID="FileClassCategory">
         <Label UUID="design"/>
     </Category>
+    <Category UUID="Deployment_Category_d4b29e05-5116-4a07-94cb-34bbe4e03343">
+        <Label UUID="Deployment_MainFile_d4b29e05-5116-4a07-94cb-34bbe4e03343"/>
+    </Category>
 </Info>
