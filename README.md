@@ -20,18 +20,20 @@ QC:MXP is FREE and you do not need to have Matlab preinstalled to use it. It is 
 1. [Introduction](#introduction)
 2. [Tidy Data](#tidy-data)
 3. [QCRSC - Quality Control Regularised Spline Correction](#qcrsc)
-4. [QC-RSC Explorer - learn how to optimise QCRSC](#qc-rsc-explorer)
+4. [QCRSC Explorer - learn how to optimise QCRSC](#qc-rsc-explorer)
 5. [Operational Workflow](#operational-workflow)
 6. [QCRSC Configuration Options](#qcrsc-configuration-options)
 7. [Batch Explorer - examine the effects of both the within-batch and between-batch correction](#batch-explorer)
 8. [Correct the whole data set](#correct-the-whole-data-set)
 9. [Data Cleaning & Exploration](#data-cleaning--exploration)
 10. [Forest Plot](#forest-plot)
-11. [Configuration File](#configuration-file)
-12. [TUTORIAL VIDEO](#tutorial-video)
-13. [CHEAT SHEET](#cheat-sheet)
-14. [How to Download & Install QCMXP](#how-to-download--install-qcmxp)
-15. [Source Code](#source-code)
+11. [Linked Plots](#linked-plots)
+12. [Post hoc QCRSC Edit](#posthoc-edit)
+13. [Configuration File](#configuration-file)
+14. [TUTORIAL VIDEO](#tutorial-video)
+15. [CHEAT SHEET](#cheat-sheet)
+16. [How to Download & Install QCMXP](#how-to-download--install-qcmxp)
+17. [Source Code](#source-code)
 
 ## Introduction
 This standalone application is written specifically for the metabolomics community (but is applicable to any quantitative, or relative quantitative, multi-analyte assay that uses repeat-injection reference samples to assess repeatability). It is a long overdue companion app to the publication ["Guidelines and considerations for the use of system suitability and quality control samples in mass spectrometry assays applied in untargeted clinical metabolomic studies" Metabolomics 14, 72 (2018)](https://link.springer.com/article/10.1007/s11306-018-1367-3). It can be used as an educational tool to explore the process of within-batch and between-batch correction based on repeat-injection reference samples (e.g. pooled quality control samples); however, it is designed primarily to be used as a practical tool for real world problems. It has been written as a standalone application (Mac OS, Windows 10, & Windows 11) rather than as a set of command line R or Python packages, because I wanted it to be user friendly, placing all of the cognitive load on understanding the underlying concepts, providing process transparency, and creating a highly visual interactive exploration of the data, rather than placing the majority of the cognitive load on programming skills and often frustratingly installing package dependencies. As you can see from the screenshot there are many options, which may seem daunting. However, foundational knowledge is scaffolded through interactive *Explorer* windows, and extensive beta testing has suggested that the learning curve is shallow. That said, it is worth noting that the process of batch correction, quality control, and data cleaning is non-trivial and requires some thought, education, and project-specific investigation.
@@ -65,7 +67,7 @@ Between-batch correction is comparatively simple. Once the within-batch bias has
 ![Between-batch correction](res/interbatchcorrection.png)  
 <br />**IMPORTANT:** Before running QCRSC please ensure that any lead-in QCs (conditioning QCs) and lead-out QCs (ID QCs) have been removed from the data set. These samples are usually included at the start and end of every batch. Including these data will compromise the effectiveness of the QC correction algorithm. However, ideally before processing, each batch should begin and end with two pooled QC (please refer to [Broadhurst et al. (2018)](https://link.springer.com/article/10.1007/s11306-018-1367-3) for details).  If spline correction is performed and batches do not start and end with QCs there is a danger of some pretty wild non-linear extrapolation. In those cases you may wish to experiment with constrained spline correction ("Spline-C2", Spline-C4" or "Spline-C6"). **You have been warned!**<br />
 
-## QC-RSC Explorer
+## QCRSC Explorer
 A great way to understand the underlying principles of within-batch correction is to push the button labelled *QC-RSC Explorer* before importing any of your own data. This launches the *QC-RSC Explorer* window with some artificially generated example data (see below). Pressing the red button labelled *Random Feature* randomly selects one of 20 metabolite features. The right-hand side of the window (gold) shows the before/after control charts for that feature (sample concentration vs injection order). The left-hand side of the window (pink) provides an interface to the QCRSC configuration options. This is a highly interactive sandbox allowing you can familiarise yourself with the basic functionality - so ‘go play!’. Hovering over buttons/boxes will trigger pop-up information windows to help explain the functions. The options will be discussed in more detail in the TUTORIAL VIDEO.
 <br />
 <br />
@@ -114,6 +116,16 @@ As part of the Data cleaning & exploration, the [Forest Plot](https://en.wikiped
 <br />
 <br />
 ![Forest Plot](res/ForestPlot.png)
+## Linked Plots
+The *Forest Plot*, *Imperial RSD Plot*, *RSD Scatter Plot* are linked. Clicking on a feature in one plot will hightlight the same feature in all three plots and if the *MultiBatch Explorer* is open the same feature will be show in that pop-out app.
+<br />
+<br />
+![Linked Plots](res/Linked.png)
+## Post hoc QCRSC Edit
+When the *MultiBatch Explorer* is open **after** automatic QC-RSC correction is complete it is possible to manually set the parameter of the correction curve (& set/unset outliers) for a specific batch of the selected peak. Clicking "Send Back to QC:MXP" will update the output data matrix and update all the plots.
+<br />
+<br />
+![Post hoc QC-RSC Edit](res/Edit.png)
 ## Configuration File
 The QC:MXP app is built around a user/project configuration object. The default generic configuration is established automatically. Once user data is uploaded the configuration switches to project mode. Every completed project will have an associated configuration file containing all the settings across the whole QC:MXP workflow (filenames, project name, prefilter settings, QCRSC settings, cleaning settings). It is possible to load a whole project with data and settings from a configuration file and it is also possible to save a generic user config file to use as a starting point for subsequent projects. The project file also acts as a record of the QC:MXP workflow for reporting purposes. 
 <br />
