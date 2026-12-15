@@ -8,9 +8,7 @@
 
 
 
-
-<img src="res/readmeHeader.png" width="900" style="left"> 
-<br />
+<img src="res/readmeHeader.png" width="900" style="left"> <br />
 [![Download](https://custom-icon-badges.demolab.com/badge/-Download-blue?style=for-the-badge&logo=download&logoColor=white "Download zip")](https://github.com/broadhurstdavid/QC-MXP/releases/latest)
 <br />
 <br />
