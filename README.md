@@ -20,7 +20,7 @@ QC:MXP is FREE and you do not need to have Matlab preinstalled to use it. It is 
 1. [Introduction](#introduction)
 2. [Tidy Data](#tidy-data)
 3. [QCRSC - Quality Control Regularised Spline Correction](#qcrsc)
-4. [QCRSC Explorer - learn how to optimise QCRSC](#qc-rsc-explorer)
+4. [QCRSC Explorer - learn how to optimise QCRSC](#qcrsc-explorer)
 5. [Operational Workflow](#operational-workflow)
 6. [QCRSC Configuration Options](#qcrsc-configuration-options)
 7. [Batch Explorer - examine the effects of both the within-batch and between-batch correction](#batch-explorer)
@@ -28,7 +28,7 @@ QC:MXP is FREE and you do not need to have Matlab preinstalled to use it. It is 
 9. [Data Cleaning & Exploration](#data-cleaning--exploration)
 10. [Forest Plot](#forest-plot)
 11. [Linked Plots](#linked-plots)
-12. [Post hoc QCRSC Edit](#posthoc-edit)
+12. [Post hoc QCRSC Edit](#post-hoc-qcrsc-edit)
 13. [Configuration File](#configuration-file)
 14. [TUTORIAL VIDEO](#tutorial-video)
 15. [CHEAT SHEET](#cheat-sheet)
@@ -122,7 +122,7 @@ The *Forest Plot*, *Imperial RSD Plot*, *RSD Scatter Plot* are linked. Clicking 
 <br />
 ![Linked Plots](res/Linked.png)
 ## Post hoc QCRSC Edit
-When the *MultiBatch Explorer* is open **after** automatic QC-RSC correction is complete it is possible to manually set the parameter of the correction curve (& set/unset outliers) for a specific batch of the selected peak. Clicking "Send Back to QC:MXP" will update the output data matrix and update all the plots.
+When the *MultiBatch Explorer* is open **after** automatic whole-data-set QCRSC correction is complete it is possible to manually set the parameter of the correction curve (& set/unset outliers) for a specific batch of the selected peak. Clicking "Send Back to QC:MXP" will update the output data matrix and update all the plots.
 <br />
 <br />
 ![Post hoc QC-RSC Edit](res/Edit.png)
