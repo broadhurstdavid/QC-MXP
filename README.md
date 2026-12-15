@@ -117,12 +117,12 @@ As part of the Data cleaning & exploration, the [Forest Plot](https://en.wikiped
 <br />
 ![Forest Plot](res/ForestPlot.png)
 ## Linked Plots
-The *Forest Plot*, *Imperial RSD Plot*, *RSD Scatter Plot* are linked. Clicking on a feature in one plot will hightlight the same feature in all three plots and if the *MultiBatch Explorer* is open the same feature will be show in that pop-out app.
+The *Forest Plot*, *Imperial RSD Plot*, *RSD Scatter Plot* are linked. Clicking on a feature in one plot will highlight the same feature in all three plots and if the *MultiBatch Explorer* is open the same feature will be show in that pop-out app.
 <br />
 <br />
 ![Linked Plots](res/Linked.png)
 ## Post hoc QCRSC Edit
-When the *MultiBatch Explorer* is open **after** automatic whole-data-set QCRSC correction is complete it is possible to manually set the parameter of the correction curve (& set/unset outliers) for a specific batch of the selected peak. Clicking "Send Back to QC:MXP" will update the output data matrix and update all the plots.
+When the *MultiBatch Explorer* is open **after** automatic whole-data-set QCRSC correction is complete it is possible to manually set the parameter of the correction curve (& set/unset outliers) for a specific batch of the selected peak. Simply click on the correction curve you want to edit and pop-out menu will appear. Similarly, click on or below a QCor Reference data point to set/unset as an outlier. Clicking "Send Back to QC:MXP" will update the output data matrix and update all the plots.
 <br />
 <br />
 ![Post hoc QC-RSC Edit](res/Edit.png)
