@@ -38,7 +38,7 @@ d.Message = ['Loading Excel Sheet: ',DataSheet];
 step = 2;
 d.Value = step/steps;
 
-opts = detectImportOptions(filename,'Sheet',DataSheet);
+opts = detectImportOptions(filename,'Sheet',DataSheet,"VariableNamingRule", "preserve");
 opts = setvartype(opts, FeatureTable.UID, 'double');
 opts.VariableNamingRule = 'preserve';
 
